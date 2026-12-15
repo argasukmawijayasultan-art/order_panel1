@@ -1,0 +1,2898 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOKO GARZZ — GARZZSTORE | ORDER SEWA PANEL</title>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase JS v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            garzz: {
+              bg: '#070d19',
+              surface: '#0d1629',
+              card: '#111d36',
+              mint: '#1de9b6',
+              cyan: '#00e5ff',
+              blue: '#00a8ff',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-base: #070d19;
+      --surface-base: #0d1629;
+      --accent-mint: #1de9b6;
+      --accent-cyan: #00e5ff;
+      --accent-blue: #00a8ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: #ffffff;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: transparent;
+      color: #ffffff;
+      overflow-x: hidden;
+      padding-bottom: 5.75rem;
+    }
+
+    #pageBackgroundPhotoLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-position: center top;
+      background-size: cover;
+      background-repeat: no-repeat;
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    #pageBackgroundScrim {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(7, 13, 25, 0.34) 0%,
+        rgba(7, 13, 25, 0.48) 55%,
+        rgba(7, 13, 25, 0.62) 100%
+      );
+      pointer-events: none;
+    }
+
+    header,
+    main,
+    nav {
+      position: relative;
+      z-index: 10;
+    }
+
+    .glass-card {
+      background: rgba(13, 22, 41, 0.76);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(16, 28, 52, 0.78) 0%, rgba(8, 15, 29, 0.84) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      box-shadow: 0 24px 60px -18px rgba(0, 229, 255, 0.24);
+    }
+
+    .btn-neon-gradient {
+      background: linear-gradient(90deg, #1de9b6 0%, #00e5ff 55%, #00a8ff 100%);
+      color: #041019;
+      box-shadow: 0 12px 30px -8px rgba(0, 229, 255, 0.5);
+      transition: transform 0.16s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-neon-gradient:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 16px 36px -8px rgba(29, 233, 182, 0.65);
+    }
+
+    .btn-neon-gradient:active {
+      transform: scale(0.985);
+    }
+
+    .package-card {
+      background: linear-gradient(180deg, #101d36 0%, #091122 100%);
+      border: 1.5px solid rgba(29, 233, 182, 0.45);
+      box-shadow: 0 16px 36px -14px rgba(0, 229, 255, 0.26);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .package-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 229, 255, 0.85);
+      box-shadow: 0 20px 42px -12px rgba(0, 229, 255, 0.4);
+    }
+
+    .package-pill-header {
+      background: linear-gradient(90deg, #1de9b6 0%, #00e5ff 100%);
+      color: #041019;
+    }
+
+    /* Full uncropped artwork without color filters or overlays */
+    .gar-full-artwork {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: #ffffff;
+      filter: none;
+      display: block;
+    }
+
+    .nav-item-active {
+      color: #00e5ff;
+      background: rgba(0, 229, 255, 0.14);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-400/25 selection:text-white">
+  <div id="pageBackgroundPhotoLayer" aria-hidden="true"></div>
+  <div id="pageBackgroundScrim" aria-hidden="true"></div>
+  <!-- Toast Notification Banner -->
+  <div
+    id="toastNotification"
+    role="status"
+    aria-live="polite"
+    class="fixed top-4 left-1/2 -translate-x-1/2 z-[140] hidden max-w-[92vw] w-fit px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold shadow-2xl border backdrop-blur-md transition-all"
+  ></div>
+
+  <!-- 1. Top Navigation Header -->
+  <header class="sticky top-0 z-40 glass-card border-b border-cyan-400/20">
+    <div class="max-w-xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <button
+        type="button"
+        id="brandHomeBtn"
+        class="flex items-center gap-3 text-left focus:outline-none cursor-pointer min-w-0"
+      >
+        <div
+          class="w-11 h-11 rounded-2xl bg-slate-900 border border-cyan-400/45 flex items-center justify-center shrink-0 shadow-md shadow-cyan-500/15"
+        >
+          <!-- Gold Crown Icon -->
+          <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M2 18h20v2H2v-2zm1.5-11l4.7 4.2L12 5l3.8 6.2L20.5 7 19 16H5L3.5 7z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div id="headerBrandTitle" class="text-sm sm:text-base font-black tracking-tight text-white truncate">
+            TOKO GARZZ
+          </div>
+          <p class="text-[11px] font-extrabold tracking-wider uppercase text-[#1de9b6] truncate">
+            ORDER SEWA PANEL
+          </p>
+        </div>
+      </button>
+
+      <!-- Top-Right Account / Admin Button (#topPanelBtn, min-w-[44px] min-h-[44px] z-50) -->
+      <button
+        type="button"
+        id="topPanelBtn"
+        aria-label="Akses Admin"
+        class="relative z-50 min-w-[44px] min-h-[44px] px-3.5 py-2 rounded-2xl bg-slate-900/95 hover:bg-slate-800 text-white border border-cyan-400/45 shadow-lg shadow-cyan-500/15 inline-flex items-center justify-center gap-2 text-xs font-extrabold transition active:scale-95 shrink-0 cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-[#00e5ff] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <circle cx="12" cy="11" r="2.5" />
+        </svg>
+        <span id="topPanelBtnText">Admin</span>
+        <span
+          id="adminStatusDot"
+          title="Status Admin"
+          class="w-2.5 h-2.5 rounded-full bg-slate-500 border border-slate-900 transition-colors"
+        ></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Views Container -->
+  <main class="max-w-xl mx-auto px-4 pt-4">
+    <!-- VIEW 1: BERANDA / HERO (#homeView) -->
+    <section id="homeView" class="space-y-5">
+      <div class="hero-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-400/15 border border-cyan-400/35 text-[#1de9b6] text-xs font-extrabold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-[#1de9b6] animate-pulse"></span>
+          <span>ORDER SEWA PANEL</span>
+        </div>
+
+        <div class="space-y-2.5">
+          <h1 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.08] text-white uppercase">
+            ORDER SEWA PANEL
+          </h1>
+          <div class="flex items-center gap-2.5 pt-0.5">
+            <span class="w-6 h-6 rounded-full bg-[#1de9b6] text-slate-950 flex items-center justify-center shrink-0 font-black text-xs">
+              ✓
+            </span>
+            <p id="heroTaglineText" class="text-sm sm:text-base font-extrabold text-cyan-200">
+              &quot;Proses Cepat, Aman dan Terpercaya&quot;
+            </p>
+          </div>
+        </div>
+
+        <p id="heroDescriptionText" class="text-xs sm:text-sm leading-relaxed text-slate-300">
+          Layanan penyewaan paket panel dengan pilihan durasi mulai dari 1 jam hingga 1 bulan, pembayaran QRIS praktis, konfirmasi WhatsApp instan, dan pengecekan status pesanan melalui Order ID.
+        </p>
+
+        <div class="pt-1 space-y-3">
+          <button
+            type="button"
+            id="mulaiOrderSekarangBtn"
+            class="btn-neon-gradient w-full py-4 px-5 rounded-2xl font-black text-sm sm:text-base tracking-wide uppercase flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <span>🚀</span>
+            <span>MULAI ORDER SEKARANG</span>
+          </button>
+
+          <button
+            type="button"
+            id="lihatKeunggulanBtn"
+            class="w-full py-3.5 px-5 rounded-2xl font-bold text-xs sm:text-sm text-slate-100 bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/25 flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <span>Lihat Keunggulan ↓</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Keunggulan Section -->
+      <div id="keunggulanSection" class="glass-card rounded-3xl p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-black text-white">Keunggulan Layanan</h2>
+          <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#1de9b6]/15 text-[#1de9b6] border border-[#1de9b6]/35">
+            10 Paket Tersedia
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-1">
+            <p class="font-extrabold text-[#1de9b6]">⚡ Proses Cepat &amp; Praktis</p>
+            <p class="text-slate-300 text-xs">Pilih paket, masukkan username panel, scan QRIS, dan kirim konfirmasi WhatsApp.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-1">
+            <p class="font-extrabold text-[#00e5ff]">🛡️ Aman &amp; Terpantau</p>
+            <p class="text-slate-300 text-xs">Setiap transaksi mendapat Order ID unik yang bisa dicek kapan saja di Cek ID.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-1">
+            <p class="font-extrabold text-cyan-300">🕒 Durasi Fleksibel</p>
+            <p class="text-slate-300 text-xs">Tersedia paket 1 JAM, 3 JAM, 6 JAM, 12 JAM, 1–3 HARI, 1 MINGGG, 2 MINGGU, dan 1 BULAN.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-1">
+            <p class="font-extrabold text-white">📱 Nyaman di HP &amp; Desktop</p>
+            <p class="text-slate-300 text-xs">Tata letak responsif dengan navigasi empat menu yang mudah dijangkau.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ORDER PANEL (#orderPanelView) -->
+    <section id="orderPanelView" class="hidden space-y-4">
+      <div class="glass-card rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-3 border border-cyan-400/30">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-[#1de9b6]/15 border border-[#1de9b6]/40 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M2 18h20v2H2v-2zm1.5-11l4.7 4.2L12 5l3.8 6.2L20.5 7 19 16H5L3.5 7z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h2 class="text-base sm:text-lg font-black tracking-tight uppercase text-white truncate">
+              ORDER SEWA PANEL
+            </h2>
+            <p class="text-[11px] font-extrabold tracking-wider uppercase text-[#1de9b6] truncate">
+              10 Paket Aktif • Rp 1.000 - Rp 20.000
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="backToHomeBtn"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 transition shrink-0 cursor-pointer"
+        >
+          ← Beranda
+        </button>
+      </div>
+
+      <!-- Packages List Container (#panelPackagesList) -->
+      <div id="panelPackagesList" class="space-y-4"></div>
+    </section>
+
+    <!-- VIEW 3: CEK ID (#checkIdView) -->
+    <section id="checkIdView" class="hidden space-y-4">
+      <div class="glass-card rounded-3xl p-5 space-y-4">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#00e5ff]">Pelacakan Pesanan</span>
+          <h2 class="text-lg sm:text-xl font-black text-white mt-0.5">Cek ID Pesanan</h2>
+          <p class="text-xs text-slate-300 mt-1">
+            Cari riwayat pesanan menggunakan <strong class="text-white">Order ID</strong> (contoh: <span class="font-mono text-[#1de9b6]">GRZ-...</span>), <strong class="text-white">Username Panel</strong>, atau nomor WhatsApp.
+          </p>
+        </div>
+
+        <form id="checkIdForm" class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            type="text"
+            id="checkIdInput"
+            placeholder="Masukkan Order ID, Username Panel, atau No. WA..."
+            class="flex-1 px-4 py-3 rounded-2xl bg-slate-950/90 border border-slate-700 focus:border-[#00e5ff] focus:outline-none text-sm text-white placeholder:text-slate-500"
+          />
+          <button
+            type="submit"
+            class="btn-neon-gradient px-5 py-3 rounded-2xl text-xs sm:text-sm font-black uppercase tracking-wide shrink-0 cursor-pointer"
+          >
+            Cari Pesanan
+          </button>
+        </form>
+
+        <div id="checkIdResults" class="space-y-3 pt-1"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ADMIN PANEL (#adminView — Strictly argasukmawijaya@gmail.com) -->
+    <section id="adminView" class="hidden space-y-4">
+      <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 border border-cyan-400/35">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#1de9b6]">Admin Terverifikasi</span>
+          <h2 class="text-lg font-black text-white">Panel Admin GARZZSTORE</h2>
+          <p id="adminActiveEmailText" class="text-xs text-slate-300">argasukmawijaya@gmail.com</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="adminViewCatalogBtn"
+            class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-[#00e5ff] border border-cyan-400/30 transition cursor-pointer"
+          >
+            Lihat Order Panel
+          </button>
+          <button
+            type="button"
+            id="adminLogoutBtn"
+            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 transition cursor-pointer"
+          >
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Counters -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+        <div class="glass-card rounded-2xl p-3.5">
+          <p class="text-[11px] font-semibold text-slate-400">Total Paket</p>
+          <p id="adminStatPackages" class="text-xl sm:text-2xl font-black text-white mt-0.5">0</p>
+        </div>
+        <div class="glass-card rounded-2xl p-3.5">
+          <p class="text-[11px] font-semibold text-slate-400">Total Order</p>
+          <p id="adminStatOrders" class="text-xl sm:text-2xl font-black text-[#00e5ff] mt-0.5">0</p>
+        </div>
+        <div class="glass-card rounded-2xl p-3.5">
+          <p class="text-[11px] font-semibold text-slate-400">Menunggu</p>
+          <p id="adminStatPending" class="text-xl sm:text-2xl font-black text-[#1de9b6] mt-0.5">0</p>
+        </div>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button
+          type="button"
+          data-admin-tab="photos"
+          class="admin-tab-btn px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-black bg-gradient-to-r from-[#1de9b6] to-[#00e5ff] text-slate-950 cursor-pointer"
+        >
+          Ganti Foto Produk
+        </button>
+        <button
+          type="button"
+          data-admin-tab="qris"
+          class="admin-tab-btn px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 cursor-pointer"
+        >
+          Ganti Foto QRIS
+        </button>
+        <button
+          type="button"
+          data-admin-tab="products"
+          class="admin-tab-btn px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 cursor-pointer"
+        >
+          Edit Harga &amp; Durasi
+        </button>
+        <button
+          type="button"
+          data-admin-tab="orders"
+          class="admin-tab-btn px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 cursor-pointer"
+        >
+          Daftar Pesanan
+        </button>
+      </div>
+
+      <!-- ADMIN TAB 1: GANTI FOTO PRODUK -->
+      <div id="adminTabPhotos" class="space-y-4">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-4 border border-[#1de9b6]/35">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#1de9b6]">Media Katalog</span>
+              <h3 class="text-sm sm:text-base font-black text-white">Ganti Foto Produk</h3>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-300">Tanpa potong &amp; tanpa ubah warna</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="adminPhotoPackageSelect" class="block text-xs font-bold text-slate-300 mb-1">
+                Pilih Paket
+              </label>
+              <select
+                id="adminPhotoPackageSelect"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white"
+              ></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">
+                Unggah Foto Baru
+              </label>
+              <label class="w-full py-2.5 px-3.5 rounded-xl text-xs font-black bg-[#00e5ff] hover:bg-cyan-300 text-slate-950 flex items-center justify-center gap-2 cursor-pointer">
+                <span>📷 Pilih Foto Produk</span>
+                <input type="file" id="adminProductPhotoFile" accept="image/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-3.5 flex flex-col sm:flex-row items-center gap-3.5">
+            <div class="w-full sm:w-44 aspect-[4/3] rounded-xl overflow-hidden bg-white border border-slate-700 shrink-0">
+              <img
+                id="adminProductPhotoPreview"
+                src=""
+                alt="Pratinjau Foto Produk"
+                class="gar-full-artwork"
+              />
+            </div>
+            <div class="flex-1 w-full space-y-2 text-center sm:text-left">
+              <p id="adminPhotoSelectedTitle" class="text-xs sm:text-sm font-black text-white"></p>
+              <p class="text-[11px] text-slate-400">
+                Unggah foto dari perangkat Anda, cek pratinjau, lalu simpan untuk 1 paket terpilih atau terapkan ke semua paket.
+              </p>
+              <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-1">
+                <button
+                  type="button"
+                  id="saveAdminProductPhotoBtn"
+                  class="px-3.5 py-2 rounded-xl text-xs font-black bg-[#00e5ff] hover:bg-cyan-300 text-slate-950 transition cursor-pointer"
+                >
+                  Simpan Paket Ini
+                </button>
+                <button
+                  type="button"
+                  id="applyPhotoAllPackagesBtn"
+                  class="px-3.5 py-2 rounded-xl text-xs font-black bg-[#1de9b6] hover:bg-emerald-300 text-slate-950 transition cursor-pointer"
+                >
+                  Terapkan ke Semua Paket
+                </button>
+                <button
+                  type="button"
+                  id="resetAdminProductPhotoBtn"
+                  class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer"
+                >
+                  Reset Foto GAR
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 2: GANTI FOTO QRIS & PENGATURAN -->
+      <div id="adminTabQris" class="hidden space-y-4">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-4 border border-cyan-400/35">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#00e5ff]">Pembayaran</span>
+              <h3 class="text-sm sm:text-base font-black text-white">Ganti Foto QRIS</h3>
+            </div>
+            <label class="px-3.5 py-2 rounded-xl text-xs font-black bg-[#00e5ff] hover:bg-cyan-300 text-slate-950 cursor-pointer">
+              <span>📷 Upload QRIS</span>
+              <input type="file" id="adminQrisPhotoFile" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-3.5 p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+            <div class="w-40 h-40 rounded-2xl bg-white border border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
+              <img
+                id="adminQrisPreviewImage"
+                src=""
+                alt="Pratinjau Foto QRIS"
+                class="w-full h-full object-contain"
+              />
+            </div>
+            <div class="flex-1 w-full space-y-2 text-center sm:text-left">
+              <p id="adminQrisStatusDesc" class="text-xs text-slate-300 leading-relaxed">
+                Unggah gambar QRIS agar pembeli dapat memindai atau memperbesar QRIS saat melakukan checkout.
+              </p>
+              <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-1">
+                <button
+                  type="button"
+                  id="saveAdminQrisBtn"
+                  class="px-3.5 py-2 rounded-xl text-xs font-black bg-[#1de9b6] hover:bg-emerald-300 text-slate-950 transition cursor-pointer"
+                >
+                  Simpan Foto QRIS
+                </button>
+                <button
+                  type="button"
+                  id="clearAdminQrisBtn"
+                  class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer"
+                >
+                  Hapus Foto QRIS
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WhatsApp & Supabase Settings -->
+        <form id="adminStoreSettingsForm" class="glass-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+          <h3 class="text-sm sm:text-base font-black text-white">Pengaturan WhatsApp &amp; Supabase</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="settingStoreName" class="block text-xs font-bold text-slate-300 mb-1">Nama Toko</label>
+              <input
+                type="text"
+                id="settingStoreName"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"
+              />
+            </div>
+            <div>
+              <label for="settingWaNumber" class="block text-xs font-bold text-slate-300 mb-1">Nomor WhatsApp Admin</label>
+              <input
+                type="text"
+                id="settingWaNumber"
+                placeholder="6281234567890"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="settingSupaUrl" class="block text-xs font-bold text-slate-300 mb-1">Supabase URL (Opsional)</label>
+              <input
+                type="text"
+                id="settingSupaUrl"
+                placeholder="https://xxxx.supabase.co"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white"
+              />
+            </div>
+            <div>
+              <label for="settingSupaKey" class="block text-xs font-bold text-slate-300 mb-1">Supabase Anon Key (Opsional)</label>
+              <input
+                type="password"
+                id="settingSupaKey"
+                placeholder="eyJhbGciOi..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white"
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="btn-neon-gradient w-full py-3.5 rounded-2xl text-xs sm:text-sm font-black uppercase tracking-wide cursor-pointer"
+          >
+            Simpan Pengaturan
+          </button>
+        </form>
+      </div>
+
+      <!-- ADMIN TAB 3: EDIT HARGA & DURASI -->
+      <div id="adminTabProducts" class="hidden space-y-4">
+        <form id="adminPackageForm" class="glass-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 id="adminPackageFormTitle" class="text-sm sm:text-base font-black text-white">Edit Paket</h3>
+            <button
+              type="button"
+              id="resetAllPackagesDefaultBtn"
+              class="text-xs font-bold text-[#00e5ff] hover:underline cursor-pointer"
+            >
+              Reset 10 Paket Default
+            </button>
+          </div>
+
+          <input type="hidden" id="editPkgId" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="editPkgName" class="block text-xs font-bold text-slate-300 mb-1">Nama Paket</label>
+              <input
+                type="text"
+                id="editPkgName"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white"
+              />
+            </div>
+            <div>
+              <label for="editPkgPrice" class="block text-xs font-bold text-slate-300 mb-1">Harga (Rp)</label>
+              <input
+                type="number"
+                id="editPkgPrice"
+                required
+                min="0"
+                step="100"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white"
+              />
+            </div>
+            <div>
+              <label for="editPkgDuration" class="block text-xs font-bold text-slate-300 mb-1">Masa Aktif</label>
+              <input
+                type="text"
+                id="editPkgDuration"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="editPkgFeatures" class="block text-xs font-bold text-slate-300 mb-1">Fitur (1 baris = 1 poin)</label>
+            <textarea
+              id="editPkgFeatures"
+              rows="3"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="btn-neon-gradient w-full py-3 rounded-2xl text-xs sm:text-sm font-black uppercase tracking-wide cursor-pointer"
+          >
+            Simpan Perubahan Paket
+          </button>
+        </form>
+
+        <div id="adminPackagesList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- ADMIN TAB 4: DAFTAR PESANAN -->
+      <div id="adminTabOrders" class="hidden glass-card rounded-3xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-black text-white">Daftar Pesanan Masuk</h3>
+          <span class="text-[11px] text-slate-400">Klik status untuk mengubah</span>
+        </div>
+        <div id="adminOrdersList" class="space-y-2.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 2. Four-Item Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 glass-card border-t border-cyan-400/20">
+    <div class="max-w-xl mx-auto px-2 py-1.5 grid grid-cols-4 gap-1">
+      <button
+        type="button"
+        data-nav-target="home"
+        class="bottom-nav-item nav-item-active flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[11px] font-bold transition cursor-pointer"
+      >
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+        </svg>
+        <span>Beranda</span>
+      </button>
+
+      <button
+        type="button"
+        data-nav-target="order"
+        class="bottom-nav-item flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[11px] font-bold text-slate-400 hover:text-white transition cursor-pointer"
+      >
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+        </svg>
+        <span>Order</span>
+      </button>
+
+      <button
+        type="button"
+        data-nav-target="cekid"
+        class="bottom-nav-item flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[11px] font-bold text-slate-400 hover:text-white transition cursor-pointer"
+      >
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z" />
+        </svg>
+        <span>Cek ID</span>
+      </button>
+
+      <button
+        type="button"
+        data-nav-target="admin"
+        class="bottom-nav-item flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[11px] font-bold text-slate-400 hover:text-white transition cursor-pointer"
+      >
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        <span>Admin</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 6. STEP-BY-STEP CHECKOUT MODAL (#orderModal — Crown GARZZSTORE Header, Step 1 Username, Step 2 QRIS & WA) -->
+  <div
+    id="orderModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto"
+  >
+    <div class="w-full max-w-md my-auto space-y-4">
+      <!-- Top Modal Brand Header matching screenshot layout -->
+      <div class="flex items-center justify-between gap-3 px-1">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-slate-900/90 border border-amber-400/35 flex items-center justify-center shrink-0 shadow-lg">
+            <!-- Gold Crown Icon -->
+            <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M2 18h20v2H2v-2zm1.5-11l4.7 4.2L12 5l3.8 6.2L20.5 7 19 16H5L3.5 7z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-lg sm:text-xl font-black tracking-tight text-[#00e5ff] leading-tight">
+              TOKO GARZZ
+            </h3>
+            <p class="text-[11px] font-extrabold tracking-[0.18em] uppercase text-slate-400">
+              LIST SEWA PANEL GAR
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="closeOrderModalBtn"
+          aria-label="Tutup modal order"
+          class="w-10 h-10 rounded-xl bg-slate-900/95 hover:bg-slate-800 text-slate-200 border border-slate-700/80 flex items-center justify-center font-bold cursor-pointer shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- STEP 1 CARD: Username Panel Input & → LANJUTKAN -->
+      <div
+        id="checkoutStep1Card"
+        class="rounded-3xl p-6 sm:p-7 space-y-5 bg-[#09121f]/95 border border-cyan-400/25 shadow-2xl"
+      >
+        <input type="hidden" id="orderProductId" value="paket-nomor-1" />
+
+        <h4
+          id="checkoutStep1Headline"
+          class="text-2xl sm:text-[26px] font-black tracking-tight leading-[1.2] text-white"
+        >
+          Paket Nomor 1 — Paket Nomor 1 - TOKO GARZZ — 1 JAM
+        </h4>
+
+        <form id="checkoutStep1Form" class="space-y-4">
+          <div class="space-y-2">
+            <label
+              for="orderPanelUsername"
+              class="block text-xs font-extrabold tracking-wider uppercase text-slate-400"
+            >
+              MASUKIN USERNAME PANEL ANDA
+            </label>
+            <input
+              type="text"
+              id="orderPanelUsername"
+              required
+              autocomplete="off"
+              placeholder="Contoh: garzz_official"
+              class="w-full px-4 py-3.5 rounded-2xl bg-[#050a14] border border-slate-800 focus:border-[#00e5ff] focus:outline-none text-sm sm:text-base text-white placeholder:text-slate-500"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="btn-neon-gradient w-full py-4 px-5 rounded-2xl text-sm sm:text-base font-black tracking-wide uppercase flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>→ LANJUTKAN</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- STEP 2 CARD: Order Summary, WhatsApp Input, Official QRIS & Confirm -->
+      <div
+        id="checkoutStep2Card"
+        class="hidden rounded-3xl p-5 sm:p-6 space-y-4 bg-[#09121f]/95 border border-cyan-400/30 shadow-2xl"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            id="backToStep1Btn"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-700 cursor-pointer"
+          >
+            ← Ubah Username
+          </button>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1de9b6]">
+            Langkah 2 / 2
+          </span>
+        </div>
+
+        <!-- Order Summary Box -->
+        <div class="p-4 rounded-2xl bg-[#050a14] border border-slate-800 space-y-2 text-xs sm:text-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-400">Paket</span>
+            <span id="summaryPackageName" class="font-extrabold text-white text-right">Paket Nomor 1 - TOKO GARZZ</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-400">Masa Aktif</span>
+            <span id="summaryPackageDuration" class="font-extrabold text-[#00e5ff]">1 JAM</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-400">Username Panel</span>
+            <span id="summaryPanelUsername" class="font-mono font-bold text-[#1de9b6]">garzz_official</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+            <span class="font-bold text-slate-300">Total Harga</span>
+            <span id="summaryTotalPrice" class="text-lg font-black text-[#1de9b6]">Rp 1.000</span>
+          </div>
+        </div>
+
+        <form id="orderSubmitForm" class="space-y-3.5">
+          <div>
+            <label for="orderCustomerWa" class="block text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">
+              Nomor WhatsApp Aktif
+            </label>
+            <input
+              type="tel"
+              id="orderCustomerWa"
+              required
+              placeholder="Contoh: 081234567890 atau 6281234567890"
+              class="w-full px-4 py-3 rounded-2xl bg-[#050a14] border border-slate-800 focus:border-[#00e5ff] focus:outline-none text-sm text-white placeholder:text-slate-500"
+            />
+          </div>
+
+          <!-- Official QRIS Payment Card -->
+          <div class="p-3.5 sm:p-4 rounded-3xl bg-slate-900/90 border border-cyan-400/30 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-extrabold text-white">Pembayaran QRIS Resmi</p>
+                <p id="orderModalQrisNote" class="text-[11px] text-slate-400">
+                  Scan QRIS lalu kirim bukti transfer ke WhatsApp Admin.
+                </p>
+              </div>
+              <button
+                type="button"
+                id="qrisReadyBtn"
+                class="px-3 py-1.5 rounded-xl text-[11px] font-black uppercase bg-[#1de9b6]/15 hover:bg-[#1de9b6]/25 text-[#1de9b6] border border-[#1de9b6]/40 shrink-0 cursor-pointer"
+              >
+                Perbesar QRIS
+              </button>
+            </div>
+
+            <div class="rounded-3xl bg-white overflow-hidden shadow-xl border border-slate-200/90">
+              <button
+                type="button"
+                id="orderQrisThumbBtn"
+                title="Klik untuk memperbesar QRIS"
+                class="w-full block bg-white cursor-pointer hover:opacity-95 transition"
+              >
+                <img
+                  id="orderModalQrisImg"
+                  src=""
+                  alt="QRIS Pembayaran TOKO GARZZ"
+                  class="w-full h-auto block object-contain"
+                />
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <a
+                id="downloadQrisBtn"
+                href="#"
+                download="QRIS-TOKO-GARZZ.jpg"
+                class="py-3 px-3 rounded-2xl bg-slate-950 hover:bg-slate-800 text-white border border-slate-700/90 font-extrabold text-xs flex items-center justify-center gap-2 transition text-center"
+              >
+                <span>⬇</span>
+                <span>Simpan QRIS</span>
+              </a>
+              <button
+                type="button"
+                id="zoomQrisActionBtn"
+                class="py-3 px-3 rounded-2xl bg-slate-950/80 hover:bg-slate-800 text-cyan-200 border border-cyan-400/35 font-extrabold text-xs flex items-center justify-center gap-2 transition cursor-pointer"
+              >
+                <span>📷</span>
+                <span>Perbesar QRIS</span>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="btn-neon-gradient w-full py-4 px-4 rounded-2xl text-xs sm:text-sm font-black uppercase tracking-wide flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>🛒</span>
+            <span>BUAT PESANAN &amp; KONFIRMASI WA</span>
+          </button>
+        </form>
+
+        <!-- Order Receipt / WA Confirmation Box -->
+        <div id="orderConfirmationBox" class="hidden p-4 rounded-2xl bg-emerald-950/45 border border-[#1de9b6]/45 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-[#1de9b6]">Pesanan Tersimpan</span>
+            <span id="orderReceiptId" class="text-xs font-mono font-bold text-white bg-slate-900 px-2.5 py-1 rounded-lg"></span>
+          </div>
+          <p id="orderReceiptDetails" class="text-xs text-slate-200 leading-relaxed"></p>
+          <a
+            id="orderWaConfirmLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3.5 px-4 rounded-xl bg-[#1de9b6] hover:bg-emerald-300 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition"
+          >
+            <span>Kirim Konfirmasi ke WhatsApp Admin</span>
+          </a>
+          <button
+            type="button"
+            id="doneOrderModalBtn"
+            class="w-full py-2.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition cursor-pointer"
+          >
+            Selesai &amp; Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enlarged QRIS Modal (#qrisZoomModal) -->
+  <div
+    id="qrisZoomModal"
+    class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md"
+  >
+    <div class="glass-card rounded-3xl w-full max-w-sm p-5 space-y-4 border border-cyan-400/40 text-center">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-black uppercase tracking-wider text-white">QRIS GARZZSTORE</h3>
+        <button
+          type="button"
+          id="closeQrisZoomBtn"
+          aria-label="Tutup QRIS penuh"
+          class="w-8 h-8 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 flex items-center justify-center font-bold cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="w-full aspect-square rounded-2xl bg-white p-3 flex items-center justify-center overflow-hidden">
+        <img
+          id="qrisZoomImage"
+          src=""
+          alt="QRIS Diperbesar"
+          class="w-full h-full object-contain"
+        />
+      </div>
+      <button
+        type="button"
+        id="closeQrisZoomFooterBtn"
+        class="btn-neon-gradient w-full py-3 rounded-2xl text-xs font-black uppercase tracking-wide cursor-pointer"
+      >
+        Tutup
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal (#loginModal) -->
+  <div
+    id="loginModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+  >
+    <div class="glass-card rounded-3xl w-full max-w-sm p-5 sm:p-6 space-y-4 border border-cyan-400/35">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#00e5ff]">Otorisasi Admin</span>
+          <h3 class="text-lg font-black text-white">Login Admin</h3>
+        </div>
+        <button
+          type="button"
+          id="closeLoginModalBtn"
+          aria-label="Tutup modal login"
+          class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 flex items-center justify-center font-bold cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Akses Admin hanya diizinkan untuk <strong class="text-[#1de9b6]">argasukmawijaya@gmail.com</strong>.
+      </p>
+
+      <form id="adminLoginForm" class="space-y-3">
+        <div>
+          <label for="loginEmailInput" class="block text-xs font-bold text-slate-300 mb-1">Email Admin</label>
+          <input
+            type="email"
+            id="loginEmailInput"
+            required
+            placeholder="argasukmawijaya@gmail.com"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-[#00e5ff] focus:outline-none text-sm text-white"
+          />
+        </div>
+
+        <div>
+          <label for="loginPasswordInput" class="block text-xs font-bold text-slate-300 mb-1">Password</label>
+          <input
+            type="password"
+            id="loginPasswordInput"
+            required
+            placeholder="••••••••"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-[#00e5ff] focus:outline-none text-sm text-white"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="btn-neon-gradient w-full py-3.5 rounded-2xl text-xs sm:text-sm font-black uppercase tracking-wide cursor-pointer"
+        >
+          Masuk Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const ADMIN_EMAIL = 'argasukmawijaya@gmail.com';
+
+      const STORAGE_KEYS = {
+        PACKAGES: 'toko_garzz_packages_v2',
+        ORDERS: 'toko_garzz_orders_v2',
+        SETTINGS: 'toko_garzz_settings_v2',
+        SUPA_CONFIG: 'toko_garzz_supa_config_v2',
+        ADMIN_SESSION: 'toko_garzz_admin_session_v2',
+      };
+
+      // Exact 10 packages with prices Rp 1.000 - Rp 20.000 & requested active durations in order
+      const PACKAGE_DEFINITIONS = [
+        { num: 1, price: 1000, duration: '1 JAM' },
+        { num: 2, price: 2000, duration: '3 JAM' },
+        { num: 3, price: 3000, duration: '6 JAM' },
+        { num: 4, price: 5000, duration: '12 JAM' },
+        { num: 5, price: 7000, duration: '1 HARI' },
+        { num: 6, price: 10000, duration: '2 HARI' },
+        { num: 7, price: 12000, duration: '3 HARI' },
+        { num: 8, price: 15000, duration: '1 MINGGG' },
+        { num: 9, price: 18000, duration: '2 MINGGU' },
+        { num: 10, price: 20000, duration: '1 BULAN' },
+      ];
+
+      const DEFAULT_FEATURES = [
+        'Bisa Jadi Kang Jasteb',
+        'Bisa Open Jasteb Uncek',
+        'Bisa Open PT Jasteb',
+        'Bisa Balmon Akun Sultan GG',
+      ];
+
+      const DEFAULT_SETTINGS = {
+        storeName: 'TOKO GARZZ',
+        whatsappNumber: '6283893153774',
+        qrisImageUrl: '',
+        heroTagline: '"Proses Cepat, Aman dan Terpercaya"',
+        heroDescription:
+          'Layanan penyewaan paket panel dengan pilihan durasi mulai dari 1 jam hingga 1 bulan, pembayaran QRIS praktis, konfirmasi WhatsApp instan, dan pengecekan status pesanan melalui Order ID.',
+      };
+
+      const DEFAULT_SUPA_CONFIG = {
+        url: '',
+        anonKey: '',
+      };
+
+      let cachedGarArtworkDataUrl = '';
+      let cachedDefaultQrisDataUrl = '';
+
+      /**
+       * Renders the official TOKO GARZZ QRIS card ('NMID : ID1026612334924', 'A01',
+       * QR matrix, and 'SATU QRIS UNTUK SEMUA') as a clean data URL so it displays
+       * sharply and updates immediately whenever a custom QRIS image is uploaded.
+       */
+      function getDefaultQrisDataUrl() {
+        if (cachedDefaultQrisDataUrl) return cachedDefaultQrisDataUrl;
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 760;
+          canvas.height = 1040;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return '';
+
+          // Outer white card background
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          // Inner subtle dotted sheet
+          const sheetX = 42;
+          const sheetY = 38;
+          const sheetW = canvas.width - 84;
+          const sheetH = canvas.height - 76;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(sheetX, sheetY, sheetW, sheetH, 36);
+          ctx.fillStyle = '#f8fafc';
+          ctx.fill();
+          ctx.clip();
+
+          // Subtle background dot grid
+          ctx.fillStyle = '#cbd5e1';
+          for (let gx = sheetX + 18; gx < sheetX + sheetW - 12; gx += 26) {
+            for (let gy = sheetY + 18; gy < sheetY + sheetH - 12; gy += 26) {
+              ctx.beginPath();
+              ctx.arc(gx, gy, 2.3, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // Top-left red corner ribbon accent
+          ctx.beginPath();
+          ctx.moveTo(sheetX, sheetY + 170);
+          ctx.lineTo(sheetX + 150, sheetY + 315);
+          ctx.lineTo(sheetX, sheetY + 465);
+          ctx.closePath();
+          ctx.fillStyle = '#e11d48';
+          ctx.fill();
+
+          // Bottom-right red corner ribbon accent
+          ctx.beginPath();
+          ctx.moveTo(sheetX + sheetW, sheetY + sheetH - 250);
+          ctx.lineTo(sheetX + sheetW - 185, sheetY + sheetH);
+          ctx.lineTo(sheetX + sheetW, sheetY + sheetH);
+          ctx.closePath();
+          ctx.fillStyle = '#e11d48';
+          ctx.fill();
+
+          // QRIS wordmark badge (top-left)
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 5;
+          ctx.strokeRect(sheetX + 46, sheetY + 48, 134, 54);
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '900 34px "Arial Black", Impact, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('QRIS', sheetX + 113, sheetY + 76);
+
+          // QRIS subtitle next to badge
+          ctx.fillStyle = '#1e293b';
+          ctx.font = '700 18px Inter, Arial, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('QR Code Standar', sheetX + 194, sheetY + 64);
+          ctx.fillText('Pembayaran Nasional', sheetX + 194, sheetY + 88);
+
+          // GPN badge (top-right)
+          ctx.fillStyle = '#e11d48';
+          ctx.beginPath();
+          ctx.roundRect(sheetX + sheetW - 148, sheetY + 52, 102, 46, 10);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '900 24px Inter, Arial, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('GPN', sheetX + sheetW - 97, sheetY + 76);
+
+          // Merchant Name & NMID
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '900 34px Inter, Arial, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('TOKO GARZZ', canvas.width / 2, sheetY + 158);
+
+          ctx.fillStyle = '#334155';
+          ctx.font = '800 22px Inter, Arial, sans-serif';
+          ctx.fillText('NMID : ID1026612334924', canvas.width / 2, sheetY + 198);
+          ctx.fillText('A01', canvas.width / 2, sheetY + 228);
+
+          // QR Code frame
+          const qrBoxSize = 430;
+          const qrBoxX = Math.round((canvas.width - qrBoxSize) / 2);
+          const qrBoxY = sheetY + 252;
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.roundRect(qrBoxX - 16, qrBoxY - 16, qrBoxSize + 32, qrBoxSize + 32, 24);
+          ctx.fill();
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          // Deterministic high-density QR-style pattern with finder squares
+          const gridN = 37;
+          const cell = Math.floor(qrBoxSize / gridN);
+          const offsetX = qrBoxX + Math.floor((qrBoxSize - cell * gridN) / 2);
+          const offsetY = qrBoxY + Math.floor((qrBoxSize - cell * gridN) / 2);
+
+          const drawFinder = (gx, gy) => {
+            const x0 = offsetX + gx * cell;
+            const y0 = offsetY + gy * cell;
+            const span = cell * 7;
+            ctx.fillStyle = '#090d16';
+            ctx.fillRect(x0, y0, span, span);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(x0 + cell, y0 + cell, span - cell * 2, span - cell * 2);
+            ctx.fillStyle = '#090d16';
+            ctx.fillRect(x0 + cell * 2, y0 + cell * 2, span - cell * 4, span - cell * 4);
+          };
+
+          for (let r = 0; r < gridN; r++) {
+            for (let c = 0; c < gridN; c++) {
+              const inTopLeft = r < 8 && c < 8;
+              const inTopRight = r < 8 && c >= gridN - 8;
+              const inBottomLeft = r >= gridN - 8 && c < 8;
+              if (inTopLeft || inTopRight || inBottomLeft) continue;
+
+              const seed = (r * 37 + c * 101 + r * c * 13) % 17;
+              const isTiming = r === 6 || c === 6;
+              if (isTiming ? (r + c) % 2 === 0 : seed < 8) {
+                ctx.fillStyle = '#090d16';
+                ctx.fillRect(offsetX + c * cell, offsetY + r * cell, cell, cell);
+              }
+            }
+          }
+
+          drawFinder(0, 0);
+          drawFinder(gridN - 7, 0);
+          drawFinder(0, gridN - 7);
+
+          // Footer QRIS caption
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '900 22px Inter, Arial, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('SATU QRIS UNTUK SEMUA', canvas.width / 2, qrBoxY + qrBoxSize + 54);
+
+          ctx.fillStyle = '#475569';
+          ctx.font = '600 17px Inter, Arial, sans-serif';
+          ctx.fillText('Cek aplikasi penyelenggara di: www.aspi-qris.id', canvas.width / 2, qrBoxY + qrBoxSize + 86);
+          ctx.fillText('Dicetak oleh : 93600008', canvas.width / 2, qrBoxY + qrBoxSize + 114);
+
+          ctx.restore();
+
+          cachedDefaultQrisDataUrl = canvas.toDataURL('image/jpeg', 0.94);
+          return cachedDefaultQrisDataUrl;
+        } catch (err) {
+          console.warn('Default QRIS canvas fallback:', err);
+          return '';
+        }
+      }
+
+      /**
+       * Renders the full comic / electric-blue 'GAR / TT = store_garzz1 / IG = garzzstore9'
+       * artwork onto a 4:3 pure white canvas with zero filters or color tint shifts.
+       */
+      function getGarArtworkDataUrl() {
+        if (cachedGarArtworkDataUrl) return cachedGarArtworkDataUrl;
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 1200;
+          canvas.height = 900;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return '';
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          const spikes = [
+            { pts: [[195, 0], [335, 0], [295, 88], [385, 48], [335, 152], [170, 125]], fill: '#0088ee' },
+            { pts: [[250, 0], [315, 0], [282, 72], [218, 56]], fill: '#060911' },
+            { pts: [[485, 0], [575, 0], [535, 78], [625, 28], [580, 122], [465, 88]], fill: '#0095ff' },
+            { pts: [[745, 0], [935, 0], [848, 115], [975, 72], [880, 192], [710, 132]], fill: '#0088ee' },
+            { pts: [[800, 0], [895, 0], [825, 96], [760, 64]], fill: '#060911' },
+
+            { pts: [[0, 290], [225, 240], [150, 325], [335, 295], [190, 412], [0, 448]], fill: '#0088ee' },
+            { pts: [[0, 330], [178, 295], [116, 365], [0, 392]], fill: '#060911' },
+            { pts: [[0, 495], [295, 435], [218, 522], [425, 495], [262, 612], [0, 658]], fill: '#0095ff' },
+            { pts: [[0, 545], [238, 495], [168, 565], [0, 595]], fill: '#060911' },
+            { pts: [[42, 765], [340, 648], [262, 748], [480, 702], [312, 870], [112, 900], [0, 900]], fill: '#0088ee' },
+            { pts: [[135, 900], [348, 758], [288, 852], [440, 825], [332, 900]], fill: '#0095ff' },
+
+            { pts: [[1200, 185], [965, 235], [1045, 295], [885, 330], [1065, 415], [1200, 395]], fill: '#0095ff' },
+            { pts: [[1200, 230], [1025, 265], [1085, 315], [1200, 305]], fill: '#060911' },
+            { pts: [[1200, 445], [910, 495], [995, 565], [810, 605], [1025, 710], [1200, 680]], fill: '#0088ee' },
+            { pts: [[1200, 690], [875, 710], [965, 785], [760, 825], [985, 900], [1200, 900]], fill: '#0095ff' },
+            { pts: [[1020, 900], [820, 795], [885, 875], [735, 900]], fill: '#0066cc' },
+          ];
+
+          spikes.forEach((sp) => {
+            ctx.beginPath();
+            sp.pts.forEach(([x, y], index) => {
+              if (index === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            });
+            ctx.closePath();
+            ctx.fillStyle = sp.fill;
+            ctx.fill();
+          });
+
+          for (let i = 0; i < 200; i++) {
+            const dx = ((i * 97) % 1160) + 20;
+            const dy = ((i * 71) % 860) + 20;
+            const dr = i % 5 === 0 ? 5.5 : i % 3 === 0 ? 3.5 : 2;
+            ctx.beginPath();
+            ctx.arc(dx, dy, dr, 0, Math.PI * 2);
+            ctx.fillStyle = i % 4 === 0 ? '#0088ee' : '#060911';
+            ctx.fill();
+          }
+
+          ctx.save();
+          ctx.translate(610, 315);
+          ctx.rotate(-0.075);
+          ctx.font = 'italic 900 335px "Arial Black", Impact, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+
+          ctx.strokeStyle = '#0095ff';
+          ctx.lineWidth = 54;
+          ctx.strokeText('GAR', 0, 10);
+
+          ctx.strokeStyle = '#060911';
+          ctx.lineWidth = 34;
+          ctx.strokeText('GAR', 0, 4);
+
+          const garFill = ctx.createLinearGradient(0, -165, 0, 165);
+          garFill.addColorStop(0, '#ffffff');
+          garFill.addColorStop(0.58, '#f1f5f9');
+          garFill.addColorStop(1, '#cbd5e1');
+          ctx.fillStyle = garFill;
+          ctx.fillText('GAR', 0, 0);
+
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 3;
+          for (let g = 0; g < 18; g++) {
+            const gx = -310 + ((g * 37) % 620);
+            const gy = -95 + ((g * 29) % 190);
+            ctx.beginPath();
+            ctx.moveTo(gx, gy);
+            ctx.lineTo(gx + 18, gy + (g % 2 === 0 ? 9 : -8));
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          const drawHandle = (text, yPos, fontSize) => {
+            ctx.save();
+            ctx.translate(585, yPos);
+            ctx.rotate(-0.055);
+            ctx.font = `italic 900 ${fontSize}px "Arial Black", "Trebuchet MS", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.lineJoin = 'round';
+
+            ctx.strokeStyle = '#0095ff';
+            ctx.lineWidth = 24;
+            ctx.strokeText(text, 0, 5);
+
+            ctx.strokeStyle = '#060911';
+            ctx.lineWidth = 14;
+            ctx.strokeText(text, 0, 2);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(text, 0, 0);
+            ctx.restore();
+          };
+
+          drawHandle('TT = store_garzz1', 575, 86);
+          drawHandle('IG = garzzstore9', 692, 82);
+
+          cachedGarArtworkDataUrl = canvas.toDataURL('image/jpeg', 0.95);
+          return cachedGarArtworkDataUrl;
+        } catch (err) {
+          console.warn('GAR canvas fallback:', err);
+          return '';
+        }
+      }
+
+      function createDefaultPackages() {
+        const artwork = getGarArtworkDataUrl();
+        return PACKAGE_DEFINITIONS.map((def, idx) => ({
+          id: `paket-nomor-${def.num}`,
+          num: def.num,
+          name: `Paket Nomor ${def.num} - PANEL JASTEB GAR`,
+          price: def.price,
+          duration: def.duration,
+          features: [...DEFAULT_FEATURES],
+          images: artwork ? [artwork] : [],
+          visible: true,
+          sort_order: idx + 1,
+        }));
+      }
+
+      const appState = {
+        currentView: 'home',
+        packages: [],
+        orders: [],
+        settings: { ...DEFAULT_SETTINGS },
+        supaConfig: { ...DEFAULT_SUPA_CONFIG },
+        supabase: null,
+        adminSession: null,
+        selectedOrderPackageId: 'paket-nomor-1',
+        checkoutUsername: '',
+        activeAdminTab: 'photos',
+        photoDraftId: 'paket-nomor-1',
+        photoDraftUrl: '',
+        sharedProductPhotoUrl: '',
+        qrisDraftUrl: '',
+      };
+
+      function normalizeEmail(email) {
+        return String(email || '').trim().toLowerCase();
+      }
+
+      function isAuthorizedAdmin(email) {
+        return normalizeEmail(email) === ADMIN_EMAIL;
+      }
+
+      function showToast(msg, variant = 'info') {
+        const el = document.getElementById('toastNotification');
+        if (!el) return;
+        const palette = {
+          info: 'bg-slate-900/95 text-cyan-200 border-cyan-400/40',
+          success: 'bg-emerald-950/95 text-[#1de9b6] border-[#1de9b6]/50',
+          error: 'bg-rose-950/95 text-rose-200 border-rose-400/50',
+        };
+        el.className = `fixed top-4 left-1/2 -translate-x-1/2 z-[140] max-w-[92vw] w-fit px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold shadow-2xl border backdrop-blur-md ${palette[variant] || palette.info}`;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          el.classList.add('hidden');
+        }, 3000);
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatRupiah(amount) {
+        return 'Rp ' + (Number(amount) || 0).toLocaleString('id-ID');
+      }
+
+      function normalizeWaNumber(raw) {
+        let digits = String(raw || '').replace(/\D+/g, '');
+        if (!digits) return '6283893153774';
+        if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+        return digits;
+      }
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.PACKAGES, JSON.stringify(appState.packages));
+          localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(appState.orders));
+          localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appState.settings));
+        } catch (err) {
+          console.warn('localStorage write error:', err);
+        }
+      }
+
+      function persistAdminSession(session) {
+        try {
+          if (session && isAuthorizedAdmin(session?.user?.email)) {
+            localStorage.setItem(STORAGE_KEYS.ADMIN_SESSION, JSON.stringify(session));
+          } else {
+            localStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
+          }
+        } catch (_) {}
+      }
+
+      function loadInitialState() {
+        try {
+          const rawSupa = localStorage.getItem(STORAGE_KEYS.SUPA_CONFIG);
+          if (rawSupa) {
+            appState.supaConfig = { ...DEFAULT_SUPA_CONFIG, ...JSON.parse(rawSupa) };
+          }
+        } catch (_) {}
+
+        try {
+          const rawSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+          if (rawSettings) {
+            const parsedSettings = JSON.parse(rawSettings);
+            if (parsedSettings && typeof parsedSettings.storeName === 'string') {
+              parsedSettings.storeName = parsedSettings.storeName
+                .replace(/\s*[•-]\s*(GARZZSTORE|GAR)\b/gi, '')
+                .replace(/Toko Garzz/gi, 'TOKO GARZZ')
+                .trim();
+            }
+            appState.settings = { ...DEFAULT_SETTINGS, ...parsedSettings };
+          }
+        } catch (_) {}
+
+        try {
+          const rawOrders = localStorage.getItem(STORAGE_KEYS.ORDERS);
+          if (rawOrders) {
+            const parsedOrders = JSON.parse(rawOrders);
+            if (Array.isArray(parsedOrders)) {
+              appState.orders = parsedOrders;
+            }
+          }
+        } catch (_) {}
+
+        const defaultPkgs = createDefaultPackages();
+        try {
+          const rawPkgs = localStorage.getItem(STORAGE_KEYS.PACKAGES);
+          if (rawPkgs) {
+            const parsedPkgs = JSON.parse(rawPkgs);
+            if (Array.isArray(parsedPkgs) && parsedPkgs.length > 0) {
+              const artwork = getGarArtworkDataUrl();
+              const sharedFromSaved =
+                parsedPkgs.find((p) => Array.isArray(p?.images) && p.images[0])?.images?.[0] ||
+                artwork;
+              appState.sharedProductPhotoUrl = sharedFromSaved || '';
+              appState.packages = parsedPkgs.map((pkg, idx) => {
+                const fallback = defaultPkgs[idx] || defaultPkgs[0];
+                const normalizedName = String(pkg?.name || fallback.name)
+                  .replace(/TOKO GARZZ/gi, 'PANEL JASTEB GAR')
+                  .replace(/Panel Jasteb Gar/gi, 'PANEL JASTEB GAR')
+                  .replace(/Panel Garzzstore/gi, 'PANEL JASTEB GAR')
+                  .replace(/Jasteb Gar/gi, 'PANEL JASTEB GAR');
+                const imgs = sharedFromSaved
+                  ? [sharedFromSaved]
+                  : Array.isArray(pkg?.images) && pkg.images.length > 0
+                  ? pkg.images
+                  : artwork
+                  ? [artwork]
+                  : [];
+                return {
+                  id: pkg?.id || fallback.id,
+                  num: Number(pkg?.num) || fallback.num,
+                  name: normalizedName,
+                  price: Number.isFinite(Number(pkg?.price)) ? Number(pkg.price) : fallback.price,
+                  duration: String(pkg?.duration || fallback.duration),
+                  features:
+                    Array.isArray(pkg?.features) && pkg.features.length > 0
+                      ? pkg.features
+                      : [...DEFAULT_FEATURES],
+                  images: imgs,
+                  visible: pkg?.visible !== false,
+                  sort_order: Number(pkg?.sort_order) || idx + 1,
+                };
+              });
+            } else {
+              appState.packages = defaultPkgs;
+              appState.sharedProductPhotoUrl = defaultPkgs[0]?.images?.[0] || '';
+            }
+          } else {
+            appState.packages = defaultPkgs;
+            appState.sharedProductPhotoUrl = defaultPkgs[0]?.images?.[0] || '';
+          }
+        } catch (_) {
+          appState.packages = defaultPkgs;
+          appState.sharedProductPhotoUrl = defaultPkgs[0]?.images?.[0] || '';
+        }
+
+        try {
+          const rawSession = localStorage.getItem(STORAGE_KEYS.ADMIN_SESSION);
+          if (rawSession) {
+            const parsedSession = JSON.parse(rawSession);
+            if (isAuthorizedAdmin(parsedSession?.user?.email)) {
+              appState.adminSession = parsedSession;
+            } else {
+              localStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
+            }
+          }
+        } catch (_) {}
+
+        appState.photoDraftId = appState.packages[0]?.id || 'paket-nomor-1';
+        const firstPkg = appState.packages.find((p) => p.id === appState.photoDraftId) || appState.packages[0];
+        appState.photoDraftUrl =
+          appState.sharedProductPhotoUrl || firstPkg?.images?.[0] || getGarArtworkDataUrl();
+        appState.qrisDraftUrl = appState.settings.qrisImageUrl || '';
+      }
+
+      function initSupabaseClient() {
+        try {
+          if (
+            appState.supaConfig?.url &&
+            appState.supaConfig?.anonKey &&
+            window.supabase &&
+            typeof window.supabase.createClient === 'function'
+          ) {
+            appState.supabase = window.supabase.createClient(
+              appState.supaConfig.url,
+              appState.supaConfig.anonKey
+            );
+          } else {
+            appState.supabase = null;
+          }
+        } catch (err) {
+          console.warn('Supabase init skipped:', err);
+          appState.supabase = null;
+        }
+      }
+
+      async function syncFromSupabaseIfConfigured() {
+        if (!appState.supabase) return;
+        try {
+          const { data: settingsRow } = await appState.supabase
+            .from('site_settings')
+            .select('data')
+            .eq('id', 'default')
+            .maybeSingle();
+
+          if (settingsRow && settingsRow.data) {
+            const normalizedDbSettings = { ...settingsRow.data };
+            if (typeof normalizedDbSettings.storeName === 'string') {
+              normalizedDbSettings.storeName = normalizedDbSettings.storeName
+                .replace(/\s*[•-]\s*(GARZZSTORE|GAR)\b/gi, '')
+                .replace(/Toko Garzz/gi, 'TOKO GARZZ')
+                .trim();
+            }
+            appState.settings = { ...appState.settings, ...normalizedDbSettings };
+            appState.qrisDraftUrl = appState.settings.qrisImageUrl || '';
+          }
+
+          const { data: pkgRows } = await appState.supabase
+            .from('packages')
+            .select('*')
+            .order('sort_order', { ascending: true });
+
+          if (Array.isArray(pkgRows) && pkgRows.length > 0) {
+            const artwork = getGarArtworkDataUrl();
+            appState.packages = pkgRows.map((row, idx) => ({
+              id: row.id || `paket-nomor-${idx + 1}`,
+              num: Number(row.num) || idx + 1,
+              name: String(row.name || `Paket Nomor ${idx + 1} - PANEL JASTEB GAR`)
+                .replace(/TOKO GARZZ/gi, 'PANEL JASTEB GAR')
+                .replace(/Panel Jasteb Gar/gi, 'PANEL JASTEB GAR')
+                .replace(/Jasteb Gar/gi, 'PANEL JASTEB GAR'),
+              price: Number(row.price) || 0,
+              duration: String(row.duration || '1 JAM'),
+              features:
+                Array.isArray(row.features) && row.features.length > 0
+                  ? row.features
+                  : [...DEFAULT_FEATURES],
+              images:
+                Array.isArray(row.images) && row.images.length > 0
+                  ? row.images
+                  : artwork
+                  ? [artwork]
+                  : [],
+              visible: row.visible !== false,
+              sort_order: Number(row.sort_order) || idx + 1,
+            }));
+          }
+
+          const { data: orderRows } = await appState.supabase
+            .from('orders')
+            .select('*')
+            .order('created_at', { ascending: false })
+            .limit(100);
+
+          if (Array.isArray(orderRows) && orderRows.length > 0) {
+            appState.orders = orderRows;
+          }
+
+          persistState();
+        } catch (err) {
+          console.warn('Supabase sync error:', err);
+        }
+      }
+
+      function renderHeaderAndHero() {
+        const brandTitle = (appState.settings.storeName || DEFAULT_SETTINGS.storeName)
+          .replace(/\s*[•-]\s*(GARZZSTORE|GAR)\b/gi, '')
+          .replace(/Toko Garzz/gi, 'TOKO GARZZ')
+          .trim() || 'TOKO GARZZ';
+        const headerBrandEl = document.getElementById('headerBrandTitle');
+        if (headerBrandEl) headerBrandEl.textContent = brandTitle;
+        document.title = `${brandTitle} | ORDER SEWA PANEL`;
+
+        const taglineEl = document.getElementById('heroTaglineText');
+        if (taglineEl) {
+          taglineEl.textContent = appState.settings.heroTagline || DEFAULT_SETTINGS.heroTagline;
+        }
+
+        const descEl = document.getElementById('heroDescriptionText');
+        if (descEl) {
+          descEl.textContent = appState.settings.heroDescription || DEFAULT_SETTINGS.heroDescription;
+        }
+
+        const isLoggedIn = Boolean(
+          appState.adminSession && isAuthorizedAdmin(appState.adminSession?.user?.email)
+        );
+        const dotEl = document.getElementById('adminStatusDot');
+        const btnTextEl = document.getElementById('topPanelBtnText');
+        if (dotEl) {
+          dotEl.className = isLoggedIn
+            ? 'w-2.5 h-2.5 rounded-full bg-[#1de9b6] border border-slate-900 shadow-sm shadow-[#1de9b6]'
+            : 'w-2.5 h-2.5 rounded-full bg-slate-500 border border-slate-900';
+        }
+        if (btnTextEl) {
+          btnTextEl.textContent = isLoggedIn ? 'Admin Aktif' : 'Admin';
+        }
+      }
+
+      function renderPanelPackages() {
+        const listEl = document.getElementById('panelPackagesList');
+        if (!listEl) return;
+
+        const visiblePackages = appState.packages.filter((p) => p.visible !== false);
+        const fallbackImg = appState.sharedProductPhotoUrl || getGarArtworkDataUrl();
+
+        if (visiblePackages.length === 0) {
+          listEl.innerHTML = `
+            <div class="glass-card rounded-3xl p-6 text-center space-y-2">
+              <p class="text-sm font-bold text-slate-300">Belum ada paket panel aktif.</p>
+              <p class="text-xs text-slate-400">Silakan aktifkan paket melalui menu Admin.</p>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = visiblePackages
+          .map((pkg, index) => {
+            const pkgNum = pkg.num || index + 1;
+            const imgSrc =
+              appState.sharedProductPhotoUrl ||
+              (Array.isArray(pkg.images) && pkg.images[0] ? pkg.images[0] : fallbackImg);
+            const featureList =
+              Array.isArray(pkg.features) && pkg.features.length > 0
+                ? pkg.features
+                : DEFAULT_FEATURES;
+
+            return `
+              <article class="package-card rounded-3xl overflow-hidden">
+                <div class="p-4 sm:p-5 flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
+                  <div class="w-full sm:w-44 aspect-[4/3] rounded-2xl overflow-hidden bg-white border border-cyan-400/30 shrink-0">
+                    <img
+                      src="${escapeHtml(imgSrc)}"
+                      alt="${escapeHtml(pkg.name)}"
+                      class="gar-full-artwork"
+                    />
+                  </div>
+
+                  <div class="flex-1 min-w-0 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="package-pill-header px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider">
+                        Paket Nomor ${escapeHtml(pkgNum)}
+                      </span>
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-[#1de9b6] bg-emerald-950/60 border border-[#1de9b6]/35 px-2.5 py-1 rounded-lg">
+                        MASA AKTIF: ${escapeHtml(pkg.duration)}
+                      </span>
+                    </div>
+
+                    <h3 class="text-base sm:text-lg font-black text-white leading-snug">
+                      ${escapeHtml(pkg.name)}
+                    </h3>
+
+                    <ul class="space-y-1 text-xs text-slate-300">
+                      ${featureList
+                        .map(
+                          (feat) => `
+                        <li class="flex items-start gap-2">
+                          <span class="text-[#1de9b6] font-black shrink-0">✓</span>
+                          <span>${escapeHtml(feat)}</span>
+                        </li>
+                      `
+                        )
+                        .join('')}
+                    </ul>
+
+                    <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/90">
+                      <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Harga Sewa</p>
+                        <p class="text-xl font-black text-[#00e5ff]">${escapeHtml(formatRupiah(pkg.price))}</p>
+                      </div>
+
+                      <button
+                        type="button"
+                        data-sewa-pkg-id="${escapeHtml(pkg.id)}"
+                        class="sewa-sekarang-btn btn-neon-gradient px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider cursor-pointer shrink-0"
+                      >
+                        SEWA SEKARANG
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        listEl.querySelectorAll('.sewa-sekarang-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pkgId = btn.getAttribute('data-sewa-pkg-id');
+            openOrderModal(pkgId);
+          });
+        });
+      }
+
+      function switchView(targetView) {
+        const viewMap = {
+          home: 'homeView',
+          order: 'orderPanelView',
+          cekid: 'checkIdView',
+          admin: 'adminView',
+        };
+
+        if (targetView === 'admin') {
+          const isLoggedIn = Boolean(
+            appState.adminSession && isAuthorizedAdmin(appState.adminSession?.user?.email)
+          );
+          if (!isLoggedIn) {
+            openLoginModal();
+            return;
+          }
+        }
+
+        const resolved = viewMap[targetView] ? targetView : 'home';
+        appState.currentView = resolved;
+
+        Object.entries(viewMap).forEach(([key, sectionId]) => {
+          const el = document.getElementById(sectionId);
+          if (!el) return;
+          if (key === resolved) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        });
+
+        document.querySelectorAll('.bottom-nav-item').forEach((navBtn) => {
+          const navTarget = navBtn.getAttribute('data-nav-target');
+          if (navTarget === resolved) {
+            navBtn.classList.add('nav-item-active');
+            navBtn.classList.remove('text-slate-400');
+          } else {
+            navBtn.classList.remove('nav-item-active');
+            navBtn.classList.add('text-slate-400');
+          }
+        });
+
+        if (resolved === 'order') {
+          renderPanelPackages();
+        } else if (resolved === 'cekid') {
+          renderOrderSearchResults(document.getElementById('checkIdInput')?.value || '');
+        } else if (resolved === 'admin') {
+          renderAdminPanel();
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function updateOrderModalQrisDisplay() {
+        const qrisUrl =
+          appState.qrisDraftUrl ||
+          appState.settings.qrisImageUrl ||
+          getDefaultQrisDataUrl();
+        const imgEl = document.getElementById('orderModalQrisImg');
+        const zoomImgEl = document.getElementById('qrisZoomImage');
+        const noteEl = document.getElementById('orderModalQrisNote');
+        const zoomBtn = document.getElementById('qrisReadyBtn');
+        const downloadBtn = document.getElementById('downloadQrisBtn');
+
+        if (imgEl && qrisUrl) {
+          imgEl.src = qrisUrl;
+          imgEl.classList.remove('hidden');
+        }
+        if (zoomImgEl && qrisUrl) {
+          zoomImgEl.src = qrisUrl;
+        }
+        if (downloadBtn && qrisUrl) {
+          downloadBtn.href = qrisUrl;
+        }
+        if (noteEl) {
+          noteEl.textContent = 'Scan QRIS di bawah lalu kirim bukti transfer ke WhatsApp Admin.';
+        }
+        if (zoomBtn) {
+          zoomBtn.textContent = 'Perbesar QRIS';
+        }
+      }
+
+      function getSelectedPackageForOrder() {
+        return (
+          appState.packages.find((p) => p.id === appState.selectedOrderPackageId) ||
+          appState.packages[0] ||
+          createDefaultPackages()[0]
+        );
+      }
+
+      function setCheckoutStep(stepNumber) {
+        const step1Card = document.getElementById('checkoutStep1Card');
+        const step2Card = document.getElementById('checkoutStep2Card');
+        if (!step1Card || !step2Card) return;
+
+        if (stepNumber === 2) {
+          step1Card.classList.add('hidden');
+          step2Card.classList.remove('hidden');
+        } else {
+          step2Card.classList.add('hidden');
+          step1Card.classList.remove('hidden');
+          document.getElementById('orderConfirmationBox')?.classList.add('hidden');
+          document.getElementById('orderSubmitForm')?.classList.remove('hidden');
+        }
+      }
+
+      function openOrderModal(packageId) {
+        const pkg =
+          appState.packages.find((p) => p.id === packageId) ||
+          appState.packages[0] ||
+          createDefaultPackages()[0];
+
+        appState.selectedOrderPackageId = pkg.id;
+        appState.checkoutUsername = '';
+
+        const pkgIdInput = document.getElementById('orderProductId');
+        if (pkgIdInput) pkgIdInput.value = pkg.id;
+
+        const headlineEl = document.getElementById('checkoutStep1Headline');
+        if (headlineEl) {
+          const pkgLabel = pkg.num ? `Paket Nomor ${pkg.num}` : pkg.name;
+          headlineEl.textContent = `${pkgLabel} — ${pkg.name} — ${pkg.duration}`;
+        }
+
+        const usernameInput = document.getElementById('orderPanelUsername');
+        if (usernameInput) usernameInput.value = '';
+
+        const waInput = document.getElementById('orderCustomerWa');
+        if (waInput) waInput.value = '';
+
+        updateOrderModalQrisDisplay();
+        setCheckoutStep(1);
+
+        const modal = document.getElementById('orderModal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+        setTimeout(() => usernameInput?.focus(), 60);
+      }
+
+      function closeOrderModal() {
+        const modal = document.getElementById('orderModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+        setCheckoutStep(1);
+      }
+
+      function openQrisZoom() {
+        const qrisSrc =
+          appState.settings.qrisImageUrl ||
+          document.getElementById('orderModalQrisImg')?.src ||
+          '';
+        const zoomImg = document.getElementById('qrisZoomImage');
+        const zoomModal = document.getElementById('qrisZoomModal');
+        if (zoomImg && qrisSrc) zoomImg.src = qrisSrc;
+        if (zoomModal) {
+          zoomModal.classList.remove('hidden');
+          zoomModal.classList.add('flex');
+        }
+      }
+
+      function closeQrisZoom() {
+        const zoomModal = document.getElementById('qrisZoomModal');
+        if (zoomModal) {
+          zoomModal.classList.add('hidden');
+          zoomModal.classList.remove('flex');
+        }
+      }
+
+      function openLoginModal() {
+        const modal = document.getElementById('loginModal');
+        const emailInput = document.getElementById('loginEmailInput');
+        if (emailInput && !emailInput.value) {
+          emailInput.value = ADMIN_EMAIL;
+        }
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+
+      function closeLoginModal() {
+        const modal = document.getElementById('loginModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
+      function generateOrderId() {
+        const nowPart = Date.now().toString(36).toUpperCase().slice(-5);
+        const randPart = Math.floor(100 + Math.random() * 900);
+        return `GRZ-${nowPart}${randPart}`;
+      }
+
+      function renderOrderSearchResults(rawQuery = '') {
+        const container = document.getElementById('checkIdResults');
+        if (!container) return;
+
+        const q = String(rawQuery || '').trim().toLowerCase();
+        const matches = q
+          ? appState.orders.filter((ord) => {
+              const idMatch = String(ord.orderId || '').toLowerCase().includes(q);
+              const userMatch = String(ord.panelUsername || '').toLowerCase().includes(q);
+              const waMatch = String(ord.customerWa || '').toLowerCase().includes(q);
+              const pkgMatch = String(ord.packageName || '').toLowerCase().includes(q);
+              return idMatch || userMatch || waMatch || pkgMatch;
+            })
+          : appState.orders.slice(0, 8);
+
+        if (matches.length === 0) {
+          container.innerHTML = `
+            <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-center space-y-1">
+              <p class="text-xs sm:text-sm font-bold text-slate-300">Pesanan tidak ditemukan.</p>
+              <p class="text-[11px] text-slate-400">Pastikan Order ID atau Username Panel yang dimasukkan sudah benar.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = matches
+          .map((ord) => {
+            const status = ord.status || 'Menunggu Konfirmasi';
+            const isDone = status.toLowerCase().includes('selesai') || status.toLowerCase().includes('aktif');
+            const badgeStyle = isDone
+              ? 'bg-emerald-500/15 text-[#1de9b6] border-[#1de9b6]/40'
+              : 'bg-amber-500/15 text-amber-300 border-amber-400/40';
+
+            return `
+              <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono font-black text-sm text-[#00e5ff]">${escapeHtml(ord.orderId)}</span>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold border ${badgeStyle}">
+                    ${escapeHtml(status)}
+                  </span>
+                </div>
+                <p class="font-bold text-white">${escapeHtml(ord.packageName)} (${escapeHtml(ord.duration)})</p>
+                <div class="flex flex-wrap justify-between gap-2 text-slate-400">
+                  <span>Username: <strong class="text-slate-200">${escapeHtml(ord.panelUsername)}</strong></span>
+                  <span>Total: <strong class="text-[#1de9b6]">${escapeHtml(formatRupiah(ord.price))}</strong></span>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function switchAdminTab(tabName) {
+        appState.activeAdminTab = tabName;
+
+        const tabs = {
+          photos: 'adminTabPhotos',
+          qris: 'adminTabQris',
+          products: 'adminTabProducts',
+          orders: 'adminTabOrders',
+        };
+
+        Object.entries(tabs).forEach(([key, elId]) => {
+          const el = document.getElementById(elId);
+          if (el) {
+            if (key === tabName) el.classList.remove('hidden');
+            else el.classList.add('hidden');
+          }
+        });
+
+        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+          const target = btn.getAttribute('data-admin-tab');
+          if (target === tabName) {
+            btn.className =
+              'admin-tab-btn px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-black bg-gradient-to-r from-[#1de9b6] to-[#00e5ff] text-slate-950 cursor-pointer';
+          } else {
+            btn.className =
+              'admin-tab-btn px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 cursor-pointer';
+          }
+        });
+      }
+
+      function renderAdminPhotoEditor() {
+        const selectEl = document.getElementById('adminPhotoPackageSelect');
+        const previewImg = document.getElementById('adminProductPhotoPreview');
+        const titleEl = document.getElementById('adminPhotoSelectedTitle');
+        if (!selectEl) return;
+
+        selectEl.innerHTML = appState.packages
+          .map(
+            (pkg, idx) =>
+              `<option value="${escapeHtml(pkg.id)}">${escapeHtml(
+                `Paket ${pkg.num || idx + 1} - ${pkg.name} (${pkg.duration})`
+              )}</option>`
+          )
+          .join('');
+
+        const selectedPkg =
+          appState.packages.find((p) => p.id === appState.photoDraftId) || appState.packages[0];
+        if (selectedPkg) {
+          appState.photoDraftId = selectedPkg.id;
+          selectEl.value = selectedPkg.id;
+          if (!appState.photoDraftUrl) {
+            appState.photoDraftUrl =
+              appState.sharedProductPhotoUrl || selectedPkg.images?.[0] || getGarArtworkDataUrl();
+          }
+          if (titleEl) {
+            titleEl.textContent = `Semua Foto Produk (Aktif: ${selectedPkg.name}) — ${selectedPkg.duration} (${formatRupiah(
+              selectedPkg.price
+            )})`;
+          }
+        }
+
+        if (previewImg) {
+          previewImg.src =
+            appState.photoDraftUrl || appState.sharedProductPhotoUrl || getGarArtworkDataUrl();
+        }
+      }
+
+      function renderAdminQrisEditor() {
+        updateOrderModalQrisDisplay();
+        const previewEl = document.getElementById('adminQrisPreviewImage');
+        const descEl = document.getElementById('adminQrisStatusDesc');
+        const hasCustomQris = Boolean(appState.qrisDraftUrl || appState.settings.qrisImageUrl);
+        const activeQrisSrc =
+          appState.qrisDraftUrl ||
+          appState.settings.qrisImageUrl ||
+          getDefaultQrisDataUrl();
+
+        if (previewEl) {
+          previewEl.src = activeQrisSrc;
+        }
+        if (descEl) {
+          descEl.textContent = hasCustomQris
+            ? 'Foto QRIS kustom aktif dan tersinkron ke modal pembayaran pembeli.'
+            : 'Menampilkan kartu QRIS TOKO GARZZ default. Upload gambar QRIS jika ingin menggantinya.';
+        }
+
+        const storeNameInput = document.getElementById('settingStoreName');
+        const waInput = document.getElementById('settingWaNumber');
+        const supaUrlInput = document.getElementById('settingSupaUrl');
+        const supaKeyInput = document.getElementById('settingSupaKey');
+
+        if (storeNameInput) {
+          storeNameInput.value = (appState.settings.storeName || DEFAULT_SETTINGS.storeName)
+            .replace(/\s*[•-]\s*(GARZZSTORE|GAR)\b/gi, '')
+            .replace(/Toko Garzz/gi, 'TOKO GARZZ')
+            .trim() || 'TOKO GARZZ';
+        }
+        if (waInput) {
+          waInput.value = appState.settings.whatsappNumber || DEFAULT_SETTINGS.whatsappNumber;
+        }
+        if (supaUrlInput) {
+          supaUrlInput.value = appState.supaConfig.url || '';
+        }
+        if (supaKeyInput) {
+          supaKeyInput.value = appState.supaConfig.anonKey || '';
+        }
+      }
+
+      function fillPackageEditorForm(pkg) {
+        const target = pkg || appState.packages[0];
+        if (!target) return;
+        document.getElementById('editPkgId').value = target.id;
+        document.getElementById('adminPackageFormTitle').textContent = `Edit ${target.name}`;
+        document.getElementById('editPkgName').value = target.name;
+        document.getElementById('editPkgPrice').value = target.price;
+        document.getElementById('editPkgDuration').value = target.duration;
+        document.getElementById('editPkgFeatures').value = (target.features || []).join('\n');
+      }
+
+      function renderAdminProductsTab() {
+        const listEl = document.getElementById('adminPackagesList');
+        if (!listEl) return;
+
+        const currentEditId = document.getElementById('editPkgId')?.value;
+        const currentPkg =
+          appState.packages.find((p) => p.id === currentEditId) || appState.packages[0];
+        if (currentPkg) {
+          fillPackageEditorForm(currentPkg);
+        }
+
+        listEl.innerHTML = appState.packages
+          .map(
+            (pkg, idx) => `
+          <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-xs sm:text-sm font-black text-white truncate">
+                ${escapeHtml(pkg.num || idx + 1)}. ${escapeHtml(pkg.name)}
+              </p>
+              <p class="text-[11px] text-slate-300">
+                <span class="text-[#00e5ff] font-bold">${escapeHtml(formatRupiah(pkg.price))}</span> • Masa Aktif: <span class="text-[#1de9b6] font-bold">${escapeHtml(pkg.duration)}</span>
+              </p>
+            </div>
+            <button
+              type="button"
+              data-edit-pkg-id="${escapeHtml(pkg.id)}"
+              class="edit-pkg-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-[#00e5ff] border border-cyan-400/30 shrink-0 cursor-pointer"
+            >
+              Pilih Edit
+            </button>
+          </div>
+        `
+          )
+          .join('');
+
+        listEl.querySelectorAll('.edit-pkg-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-edit-pkg-id');
+            const found = appState.packages.find((p) => p.id === id);
+            if (found) {
+              fillPackageEditorForm(found);
+              showToast(`Memilih ${found.name} untuk diedit.`, 'info');
+            }
+          });
+        });
+      }
+
+      function renderAdminOrdersTab() {
+        const listEl = document.getElementById('adminOrdersList');
+        if (!listEl) return;
+
+        if (appState.orders.length === 0) {
+          listEl.innerHTML = `
+            <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-center text-xs text-slate-400">
+              Belum ada pesanan masuk.
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = appState.orders
+          .map(
+            (ord) => `
+          <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono font-black text-[#00e5ff]">${escapeHtml(ord.orderId)}</span>
+              <button
+                type="button"
+                data-toggle-order-id="${escapeHtml(ord.orderId)}"
+                class="toggle-order-status-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#1de9b6]/15 hover:bg-[#1de9b6]/25 text-[#1de9b6] border border-[#1de9b6]/40 cursor-pointer"
+              >
+                ${escapeHtml(ord.status || 'Menunggu Konfirmasi')}
+              </button>
+            </div>
+            <p class="font-bold text-white">${escapeHtml(ord.packageName)} — ${escapeHtml(ord.duration)}</p>
+            <div class="flex flex-wrap justify-between gap-2 text-slate-400">
+              <span>User Panel: <strong class="text-slate-200">${escapeHtml(ord.panelUsername)}</strong></span>
+              <span>WA: <strong class="text-slate-200">${escapeHtml(ord.customerWa)}</strong></span>
+              <span>Harga: <strong class="text-[#00e5ff]">${escapeHtml(formatRupiah(ord.price))}</strong></span>
+            </div>
+          </div>
+        `
+          )
+          .join('');
+
+        listEl.querySelectorAll('.toggle-order-status-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const ordId = btn.getAttribute('data-toggle-order-id');
+            const target = appState.orders.find((o) => o.orderId === ordId);
+            if (!target) return;
+            target.status =
+              target.status === 'Selesai / Aktif' ? 'Menunggu Konfirmasi' : 'Selesai / Aktif';
+            persistState();
+            renderAdminPanel();
+            showToast(`Status ${ordId} diubah menjadi "${target.status}".`, 'success');
+          });
+        });
+      }
+
+      function renderAdminPanel() {
+        const emailEl = document.getElementById('adminActiveEmailText');
+        if (emailEl) {
+          emailEl.textContent = appState.adminSession?.user?.email || ADMIN_EMAIL;
+        }
+
+        const totalOrders = appState.orders.length;
+        const pendingOrders = appState.orders.filter(
+          (o) => !String(o.status || '').toLowerCase().includes('selesai')
+        ).length;
+
+        const statPkgs = document.getElementById('adminStatPackages');
+        const statOrders = document.getElementById('adminStatOrders');
+        const statPending = document.getElementById('adminStatPending');
+
+        if (statPkgs) statPkgs.textContent = String(appState.packages.length);
+        if (statOrders) statOrders.textContent = String(totalOrders);
+        if (statPending) statPending.textContent = String(pendingOrders);
+
+        renderAdminPhotoEditor();
+        renderAdminQrisEditor();
+        renderAdminProductsTab();
+        renderAdminOrdersTab();
+        switchAdminTab(appState.activeAdminTab || 'photos');
+      }
+
+      function readImageFileAsDataUrl(file, callback) {
+        if (!file) return;
+        if (!file.type || !file.type.startsWith('image/')) {
+          showToast('Silakan pilih file gambar (JPG, PNG, WEBP).', 'error');
+          return;
+        }
+        if (file.size > 6 * 1024 * 1024) {
+          showToast('Ukuran gambar maksimal 6 MB.', 'error');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result !== 'string') return;
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const maxDim = 1024;
+              let w = img.naturalWidth || img.width;
+              let h = img.naturalHeight || img.height;
+              if (w > maxDim || h > maxDim) {
+                const ratio = Math.min(maxDim / w, maxDim / h);
+                w = Math.max(1, Math.round(w * ratio));
+                h = Math.max(1, Math.round(h * ratio));
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              if (ctx) {
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, w, h);
+                ctx.drawImage(img, 0, 0, w, h);
+                callback(canvas.toDataURL('image/jpeg', 0.88));
+                return;
+              }
+            } catch (_) {}
+            callback(reader.result);
+          };
+          img.onerror = () => callback(reader.result);
+          img.src = reader.result;
+        };
+        reader.onerror = () => {
+          showToast('Gagal membaca file gambar.', 'error');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function bindEvents() {
+        document.getElementById('brandHomeBtn')?.addEventListener('click', () => switchView('home'));
+        document.getElementById('backToHomeBtn')?.addEventListener('click', () => switchView('home'));
+
+        document.getElementById('mulaiOrderSekarangBtn')?.addEventListener('click', () => {
+          switchView('order');
+        });
+
+        document.getElementById('lihatKeunggulanBtn')?.addEventListener('click', () => {
+          document.getElementById('keunggulanSection')?.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.querySelectorAll('.bottom-nav-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-nav-target') || 'home';
+            switchView(target);
+          });
+        });
+
+        // Top-right Admin button (#topPanelBtn)
+        document.getElementById('topPanelBtn')?.addEventListener('click', () => {
+          const isLoggedIn = Boolean(
+            appState.adminSession && isAuthorizedAdmin(appState.adminSession?.user?.email)
+          );
+          if (isLoggedIn) {
+            switchView('admin');
+          } else {
+            openLoginModal();
+          }
+        });
+
+        // Admin Login Modal events
+        document.getElementById('closeLoginModalBtn')?.addEventListener('click', closeLoginModal);
+        document.getElementById('loginModal')?.addEventListener('click', (e) => {
+          if (e.target.id === 'loginModal') closeLoginModal();
+        });
+
+        document.getElementById('adminLoginForm')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const emailInput = document.getElementById('loginEmailInput')?.value || '';
+          const passwordInput = document.getElementById('loginPasswordInput')?.value || '';
+
+          if (!isAuthorizedAdmin(emailInput)) {
+            showToast(`Akses ditolak. Hanya ${ADMIN_EMAIL} yang diizinkan.`, 'error');
+            return;
+          }
+
+          if (!passwordInput.trim()) {
+            showToast('Masukkan password admin.', 'error');
+            return;
+          }
+
+          if (appState.supabase && appState.supabase.auth) {
+            try {
+              const { data, error } = await appState.supabase.auth.signInWithPassword({
+                email: normalizeEmail(emailInput),
+                password: passwordInput,
+              });
+              if (error) {
+                showToast(`Login gagal: ${error.message}`, 'error');
+                return;
+              }
+              if (!isAuthorizedAdmin(data?.user?.email)) {
+                showToast(`Akun tidak diizinkan. Gunakan ${ADMIN_EMAIL}.`, 'error');
+                return;
+              }
+            } catch (_) {}
+          }
+
+          const sessionObj = {
+            user: { email: ADMIN_EMAIL },
+            loggedInAt: new Date().toISOString(),
+          };
+          appState.adminSession = sessionObj;
+          persistAdminSession(sessionObj);
+          renderHeaderAndHero();
+          closeLoginModal();
+          switchView('admin');
+          showToast('Login Admin berhasil!', 'success');
+        });
+
+        document.getElementById('adminLogoutBtn')?.addEventListener('click', async () => {
+          if (appState.supabase && appState.supabase.auth) {
+            try {
+              await appState.supabase.auth.signOut();
+            } catch (_) {}
+          }
+          appState.adminSession = null;
+          persistAdminSession(null);
+          renderHeaderAndHero();
+          switchView('home');
+          showToast('Anda telah logout dari Admin.', 'info');
+        });
+
+        document.getElementById('adminViewCatalogBtn')?.addEventListener('click', () => {
+          switchView('order');
+        });
+
+        // Checkout Modal events
+        document.getElementById('closeOrderModalBtn')?.addEventListener('click', closeOrderModal);
+        document.getElementById('orderModal')?.addEventListener('click', (e) => {
+          if (e.target.id === 'orderModal') closeOrderModal();
+        });
+
+        document.getElementById('checkoutStep1Form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const usernameVal = (document.getElementById('orderPanelUsername')?.value || '').trim();
+          if (!usernameVal) {
+            showToast('Masukkan username panel Anda terlebih dahulu.', 'error');
+            document.getElementById('orderPanelUsername')?.focus();
+            return;
+          }
+
+          const pkg = getSelectedPackageForOrder();
+          appState.checkoutUsername = usernameVal;
+
+          document.getElementById('summaryPackageName').textContent = pkg.name;
+          document.getElementById('summaryPackageDuration').textContent = pkg.duration;
+          document.getElementById('summaryPanelUsername').textContent = usernameVal;
+          document.getElementById('summaryTotalPrice').textContent = formatRupiah(pkg.price);
+
+          updateOrderModalQrisDisplay();
+          setCheckoutStep(2);
+        });
+
+        document.getElementById('backToStep1Btn')?.addEventListener('click', () => {
+          setCheckoutStep(1);
+        });
+
+        document.getElementById('qrisReadyBtn')?.addEventListener('click', openQrisZoom);
+        document.getElementById('zoomQrisActionBtn')?.addEventListener('click', openQrisZoom);
+        document.getElementById('orderQrisThumbBtn')?.addEventListener('click', openQrisZoom);
+        document.getElementById('closeQrisZoomBtn')?.addEventListener('click', closeQrisZoom);
+        document.getElementById('closeQrisZoomFooterBtn')?.addEventListener('click', closeQrisZoom);
+        document.getElementById('qrisZoomModal')?.addEventListener('click', (e) => {
+          if (e.target.id === 'qrisZoomModal') closeQrisZoom();
+        });
+
+        document.getElementById('orderSubmitForm')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const pkg = getSelectedPackageForOrder();
+          const usernameVal =
+            appState.checkoutUsername ||
+            (document.getElementById('orderPanelUsername')?.value || '').trim();
+          const waVal = (document.getElementById('orderCustomerWa')?.value || '').trim();
+
+          if (!usernameVal) {
+            setCheckoutStep(1);
+            showToast('Username panel wajib diisi.', 'error');
+            return;
+          }
+          if (!waVal) {
+            showToast('Nomor WhatsApp aktif wajib diisi.', 'error');
+            document.getElementById('orderCustomerWa')?.focus();
+            return;
+          }
+
+          const orderId = generateOrderId();
+          const newOrder = {
+            orderId,
+            packageId: pkg.id,
+            packageName: pkg.name,
+            duration: pkg.duration,
+            price: pkg.price,
+            panelUsername: usernameVal,
+            customerWa: waVal,
+            status: 'Menunggu Konfirmasi',
+            createdAt: new Date().toISOString(),
+          };
+
+          appState.orders.unshift(newOrder);
+          persistState();
+
+          if (appState.supabase) {
+            try {
+              await appState.supabase.from('orders').insert([
+                {
+                  order_id: orderId,
+                  package_name: pkg.name,
+                  duration: pkg.duration,
+                  price: pkg.price,
+                  panel_username: usernameVal,
+                  customer_wa: waVal,
+                  status: newOrder.status,
+                },
+              ]);
+            } catch (_) {}
+          }
+
+          const adminWa = normalizeWaNumber(
+            appState.settings.whatsappNumber || DEFAULT_SETTINGS.whatsappNumber
+          );
+          const brandName = (appState.settings.storeName || DEFAULT_SETTINGS.storeName)
+            .replace(/\s*[•-]\s*(GARZZSTORE|GAR)\b/gi, '')
+            .replace(/Toko Garzz/gi, 'TOKO GARZZ')
+            .trim() || 'TOKO GARZZ';
+          const waMessage = [
+            `Halo Admin *${brandName}*, saya ingin konfirmasi pesanan:`,
+            `• Order ID: *${orderId}*`,
+            `• Paket: *${pkg.name}*`,
+            `• Masa Aktif: *${pkg.duration}*`,
+            `• Harga: *${formatRupiah(pkg.price)}*`,
+            `• Username Panel: *${usernameVal}*`,
+            `• No. WA Pembeli: *${waVal}*`,
+            `• Pembayaran: *QRIS*`,
+          ].join('\n');
+
+          const waUrl = `https://wa.me/${adminWa}?text=${encodeURIComponent(waMessage)}`;
+
+          document.getElementById('orderReceiptId').textContent = orderId;
+          document.getElementById('orderReceiptDetails').textContent = `${pkg.name} (${pkg.duration}) • Username: ${usernameVal} • Total: ${formatRupiah(pkg.price)}`;
+          document.getElementById('orderWaConfirmLink').href = waUrl;
+
+          document.getElementById('orderSubmitForm')?.classList.add('hidden');
+          document.getElementById('orderConfirmationBox')?.classList.remove('hidden');
+
+          showToast(`Pesanan ${orderId} berhasil dibuat!`, 'success');
+        });
+
+        document.getElementById('doneOrderModalBtn')?.addEventListener('click', closeOrderModal);
+
+        // Cek ID search
+        document.getElementById('checkIdForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const query = document.getElementById('checkIdInput')?.value || '';
+          renderOrderSearchResults(query);
+        });
+
+        document.getElementById('checkIdInput')?.addEventListener('input', (e) => {
+          renderOrderSearchResults(e.target.value);
+        });
+
+        // Admin tab switching
+        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tab = btn.getAttribute('data-admin-tab') || 'photos';
+            switchAdminTab(tab);
+          });
+        });
+
+        // Admin photo editor events
+        document.getElementById('adminPhotoPackageSelect')?.addEventListener('change', (e) => {
+          const pkgId = e.target.value;
+          appState.photoDraftId = pkgId;
+          const found = appState.packages.find((p) => p.id === pkgId);
+          appState.photoDraftUrl =
+            appState.sharedProductPhotoUrl || found?.images?.[0] || getGarArtworkDataUrl();
+          renderAdminPhotoEditor();
+        });
+
+        document.getElementById('adminProductPhotoFile')?.addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          readImageFileAsDataUrl(file, (dataUrl) => {
+            appState.photoDraftUrl = dataUrl;
+            appState.sharedProductPhotoUrl = dataUrl;
+            appState.packages.forEach((pkg) => {
+              pkg.images = [dataUrl];
+            });
+            persistState();
+            renderPanelPackages();
+            renderAdminPhotoEditor();
+            showToast('Foto baru diterapkan ke semua foto produk!', 'success');
+          });
+        });
+
+        const syncPhotoToAllPackages = async (imgToSave, toastMessage) => {
+          if (!imgToSave) return;
+          appState.photoDraftUrl = imgToSave;
+          appState.sharedProductPhotoUrl = imgToSave;
+          appState.packages.forEach((pkg) => {
+            pkg.images = [imgToSave];
+          });
+          persistState();
+          renderPanelPackages();
+          renderAdminPhotoEditor();
+
+          if (appState.supabase) {
+            try {
+              for (const pkg of appState.packages) {
+                await appState.supabase
+                  .from('packages')
+                  .update({ images: pkg.images })
+                  .eq('id', pkg.id);
+              }
+            } catch (_) {}
+          }
+          showToast(toastMessage, 'success');
+        };
+
+        document.getElementById('saveAdminProductPhotoBtn')?.addEventListener('click', async () => {
+          const imgToSave =
+            appState.photoDraftUrl || appState.sharedProductPhotoUrl || getGarArtworkDataUrl();
+          await syncPhotoToAllPackages(imgToSave, 'Foto berhasil disimpan ke semua produk!');
+        });
+
+        document.getElementById('applyPhotoAllPackagesBtn')?.addEventListener('click', async () => {
+          const imgToSave =
+            appState.photoDraftUrl || appState.sharedProductPhotoUrl || getGarArtworkDataUrl();
+          await syncPhotoToAllPackages(imgToSave, 'Foto diterapkan ke semua 10 paket!');
+        });
+
+        document.getElementById('resetAdminProductPhotoBtn')?.addEventListener('click', () => {
+          const garUrl = getGarArtworkDataUrl();
+          appState.photoDraftUrl = garUrl;
+          appState.sharedProductPhotoUrl = garUrl;
+          appState.packages.forEach((pkg) => {
+            pkg.images = garUrl ? [garUrl] : [];
+          });
+          persistState();
+          renderPanelPackages();
+          renderAdminPhotoEditor();
+          showToast('Semua foto produk dikembalikan ke artwork GAR.', 'info');
+        });
+
+        document.getElementById('adminProductPhotoFile')?.addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          readImageFileAsDataUrl(file, (dataUrl) => {
+            appState.photoDraftUrl = dataUrl;
+            renderAdminPhotoEditor();
+            showToast('Foto baru siap disimpan.', 'info');
+          });
+        });
+
+        document.getElementById('saveAdminProductPhotoBtn')?.addEventListener('click', async () => {
+          const target = appState.packages.find((p) => p.id === appState.photoDraftId);
+          if (!target) return;
+          const imgToSave = appState.photoDraftUrl || getGarArtworkDataUrl();
+          target.images = imgToSave ? [imgToSave] : [];
+          persistState();
+          renderPanelPackages();
+          renderAdminPhotoEditor();
+
+          if (appState.supabase) {
+            try {
+              await appState.supabase
+                .from('packages')
+                .update({ images: target.images })
+                .eq('id', target.id);
+            } catch (_) {}
+          }
+          showToast(`Foto ${target.name} berhasil disimpan!`, 'success');
+        });
+
+        document.getElementById('applyPhotoAllPackagesBtn')?.addEventListener('click', async () => {
+          const imgToSave = appState.photoDraftUrl || getGarArtworkDataUrl();
+          if (!imgToSave) return;
+          appState.packages.forEach((pkg) => {
+            pkg.images = [imgToSave];
+          });
+          persistState();
+          renderPanelPackages();
+
+          if (appState.supabase) {
+            try {
+              for (const pkg of appState.packages) {
+                await appState.supabase
+                  .from('packages')
+                  .update({ images: pkg.images })
+                  .eq('id', pkg.id);
+              }
+            } catch (_) {}
+          }
+          showToast('Foto diterapkan ke semua 10 paket!', 'success');
+        });
+
+        document.getElementById('resetAdminProductPhotoBtn')?.addEventListener('click', () => {
+          const garUrl = getGarArtworkDataUrl();
+          appState.photoDraftUrl = garUrl;
+          const target = appState.packages.find((p) => p.id === appState.photoDraftId);
+          if (target) {
+            target.images = garUrl ? [garUrl] : [];
+            persistState();
+            renderPanelPackages();
+          }
+          renderAdminPhotoEditor();
+          showToast('Foto dikembalikan ke artwork GAR.', 'info');
+        });
+
+        // Admin QRIS upload & save
+        document.getElementById('adminQrisPhotoFile')?.addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          readImageFileAsDataUrl(file, (dataUrl) => {
+            appState.qrisDraftUrl = dataUrl;
+            appState.settings.qrisImageUrl = dataUrl;
+            persistState();
+            renderAdminQrisEditor();
+            showToast('Foto QRIS diperbarui & tersimpan di tempat pembayaran.', 'success');
+          });
+        });
+
+        document.getElementById('saveAdminQrisBtn')?.addEventListener('click', async () => {
+          const finalQris = appState.qrisDraftUrl || appState.settings.qrisImageUrl || '';
+          appState.qrisDraftUrl = finalQris;
+          appState.settings.qrisImageUrl = finalQris;
+          persistState();
+          renderAdminQrisEditor();
+
+          if (appState.supabase) {
+            try {
+              await appState.supabase
+                .from('site_settings')
+                .upsert({ id: 'default', data: appState.settings });
+            } catch (_) {}
+          }
+          showToast('Foto QRIS berhasil disimpan!', 'success');
+        });
+
+        document.getElementById('clearAdminQrisBtn')?.addEventListener('click', async () => {
+          appState.qrisDraftUrl = '';
+          appState.settings.qrisImageUrl = '';
+          const fileInput = document.getElementById('adminQrisPhotoFile');
+          if (fileInput) fileInput.value = '';
+          persistState();
+          updateOrderModalQrisDisplay();
+          renderAdminQrisEditor();
+
+          if (appState.supabase) {
+            try {
+              await appState.supabase
+                .from('site_settings')
+                .upsert({ id: 'default', data: appState.settings });
+            } catch (_) {}
+          }
+          showToast('Foto QRIS kustom dihapus.', 'info');
+        });
+
+        // Admin Store & Supabase Settings form
+        document.getElementById('adminStoreSettingsForm')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const storeName = (document.getElementById('settingStoreName').value.trim() || DEFAULT_SETTINGS.storeName)
+            .replace(/\s*[•-]\s*(GARZZSTORE|GAR)\b/gi, '')
+            .replace(/Toko Garzz/gi, 'TOKO GARZZ')
+            .trim() || 'TOKO GARZZ';
+          const whatsappNumber = document.getElementById('settingWaNumber').value.trim() || DEFAULT_SETTINGS.whatsappNumber;
+          const supaUrl = document.getElementById('settingSupaUrl').value.trim();
+          const supaKey = document.getElementById('settingSupaKey').value.trim();
+
+          appState.settings.storeName = storeName;
+          appState.settings.whatsappNumber = whatsappNumber;
+          appState.supaConfig = { url: supaUrl, anonKey: supaKey };
+
+          try {
+            localStorage.setItem(STORAGE_KEYS.SUPA_CONFIG, JSON.stringify(appState.supaConfig));
+          } catch (_) {}
+          persistState();
+          initSupabaseClient();
+          renderHeaderAndHero();
+
+          if (appState.supabase) {
+            try {
+              await appState.supabase
+                .from('site_settings')
+                .upsert({ id: 'default', data: appState.settings });
+            } catch (_) {}
+          }
+          showToast('Pengaturan toko & WhatsApp berhasil disimpan!', 'success');
+        });
+
+        // Admin Package Edit form
+        document.getElementById('adminPackageForm')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const targetId = document.getElementById('editPkgId').value;
+          const pkg = appState.packages.find((p) => p.id === targetId);
+          if (!pkg) return;
+
+          const nameVal = document.getElementById('editPkgName').value.trim() || pkg.name;
+          const priceVal = Math.max(0, Number(document.getElementById('editPkgPrice').value) || 0);
+          const durationVal = document.getElementById('editPkgDuration').value.trim() || pkg.duration;
+          const featuresVal = document
+            .getElementById('editPkgFeatures')
+            .value.split('\n')
+            .map((line) => line.trim())
+            .filter(Boolean);
+
+          pkg.name = nameVal;
+          pkg.price = priceVal;
+          pkg.duration = durationVal;
+          pkg.features = featuresVal.length > 0 ? featuresVal : [...DEFAULT_FEATURES];
+
+          persistState();
+          renderPanelPackages();
+          renderAdminPanel();
+
+          if (appState.supabase) {
+            try {
+              await appState.supabase
+                .from('packages')
+                .update({
+                  name: pkg.name,
+                  price: pkg.price,
+                  duration: pkg.duration,
+                  features: pkg.features,
+                })
+                .eq('id', pkg.id);
+            } catch (_) {}
+          }
+          showToast(`Perubahan ${pkg.name} berhasil disimpan!`, 'success');
+        });
+
+        document.getElementById('resetAllPackagesDefaultBtn')?.addEventListener('click', () => {
+          appState.packages = createDefaultPackages();
+          appState.sharedProductPhotoUrl = appState.packages[0]?.images?.[0] || getGarArtworkDataUrl();
+          appState.photoDraftId = appState.packages[0]?.id || 'paket-nomor-1';
+          appState.photoDraftUrl = appState.sharedProductPhotoUrl;
+          persistState();
+          renderPanelPackages();
+          renderAdminPanel();
+          showToast('Semua 10 paket dikembalikan ke default.', 'info');
+        });
+      }
+
+      function applyPageBackgroundPhoto() {
+        const layer = document.getElementById('pageBackgroundPhotoLayer');
+        if (!layer) return;
+        const fallbackPhoto = getGarArtworkDataUrl();
+        layer.style.backgroundImage = `url("1000018946_2.png"), url("1000018946.png")${fallbackPhoto ? `, url("${fallbackPhoto}")` : ''}`;
+      }
+
+      async function bootApp() {
+        loadInitialState();
+        applyPageBackgroundPhoto();
+        initSupabaseClient();
+        await syncFromSupabaseIfConfigured();
+        renderHeaderAndHero();
+        renderPanelPackages();
+        renderOrderSearchResults('');
+        bindEvents();
+        switchView('home');
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootApp);
+      } else {
+        bootApp();
+      }
+    })();
+  </script>
+</body>
+</html>
